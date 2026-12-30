@@ -26,6 +26,9 @@ Click a gutter mark to see the old code.
   <img src="docs/peek.png" width="640" alt="The old code shown inline">
 </p>
 
+Run **Toggle Display as Split** (<kbd>⌘⌥\\</kbd>, or <kbd>Ctrl+Alt+\\</kbd>) to flip the current file between the
+normal view and old | new side by side.
+
 Click **Exploring since…** in the status bar to exit, change the commit, or update after a rebase. Uncommitted
 changes are included.
 

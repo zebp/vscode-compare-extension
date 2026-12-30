@@ -3,6 +3,7 @@ import * as vscode from 'vscode';
 import { Git } from './git';
 import { Base, pickAction, pickBase } from './picker';
 import { BASE_SCHEME, Session } from './session';
+import { isSplitActive, toggleSplit } from './split';
 
 let session: Session | undefined;
 
@@ -10,7 +11,8 @@ export function activate(context: vscode.ExtensionContext): void {
   context.subscriptions.push(
     vscode.commands.registerCommand('compareExplore.start', start),
     vscode.commands.registerCommand('compareExplore.menu', menu),
-    vscode.commands.registerCommand('compareExplore.exit', () => setSession(undefined)),
+    vscode.commands.registerCommand('compareExplore.exit', exit),
+    vscode.commands.registerCommand('compareExplore.toggleSplit', () => toggleSplit(session)),
     vscode.commands.registerCommand('compareExplore.openDiff', (state: vscode.SourceControlResourceState) =>
       session?.openDiff(state.resourceUri),
     ),
@@ -35,9 +37,14 @@ async function menu(): Promise<void> {
   if (!session) return;
   const { git, base } = session;
   const choice = await pickAction(git, base);
-  if (choice === 'exit') setSession(undefined);
+  if (choice === 'exit') await exit();
   else if (choice === 'change') await start();
   else if (choice) await explore(git, choice.update);
+}
+
+async function exit(): Promise<void> {
+  if (isSplitActive()) await toggleSplit(session);
+  setSession(undefined);
 }
 
 async function explore(git: Git, base: Base): Promise<void> {

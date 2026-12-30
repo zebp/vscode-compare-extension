@@ -116,11 +116,13 @@ export class Session implements vscode.Disposable, vscode.QuickDiffProvider, vsc
     return this.git.contentAt(new URLSearchParams(uri.query).get('ref')!, file);
   }
 
-  async openDiff(uri: vscode.Uri): Promise<void> {
+  /** Opens a diff against the base. Returns false if the file has no base to compare with. */
+  async openDiff(uri: vscode.Uri, options?: vscode.TextDocumentShowOptions): Promise<boolean> {
     const original = await this.provideOriginalResource(uri);
-    if (!original) return;
+    if (!original) return false;
     const title = `${path.basename(uri.fsPath)} (since ${this.name})`;
-    await vscode.commands.executeCommand('vscode.diff', original, uri, title);
+    await vscode.commands.executeCommand('vscode.diff', original, uri, title, options);
+    return true;
   }
 
   private relative(uri: vscode.Uri): string | undefined {
