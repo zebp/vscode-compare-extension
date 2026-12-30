@@ -1,5 +1,38 @@
-<img src="assets/icon.svg" width="64" height="64" alt="">
+<p align="center">
+  <img src="assets/icon.png" width="96" height="96" alt="">
+</p>
 
-# vscode-compare-extension
+<h1 align="center">Compare & Explore</h1>
 
-Created in [T3 Code](https://t3.codes).
+<p align="center">See what changed since any commit, right in the files you're working in.</p>
+
+![Exploring a branch, with changed lines marked in the gutter](docs/explore.png)
+
+Added, modified and removed lines are marked in the gutter of your real files, so go to definition, hover and
+editing keep working. Handy for reading what an agent did to your code.
+
+## Use
+
+Run **Compare HEAD & Explore…** from the command palette, then press Enter for the branch base, scroll to a commit,
+or type a SHA, branch or tag.
+
+<p align="center">
+  <img src="docs/pick.png" width="640" alt="Picking a commit to compare against">
+</p>
+
+Click a gutter mark to see the old code.
+
+<p align="center">
+  <img src="docs/peek.png" width="640" alt="The old code shown inline">
+</p>
+
+Click **Exploring since…** in the status bar to exit, change the commit, or update after a rebase. Uncommitted
+changes are included.
+
+## Install
+
+```sh
+npm install
+npm run package
+code --install-extension compare-explore-*.vsix
+```

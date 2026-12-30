@@ -1,0 +1,10 @@
+.github/**
+.git/**
+src/**
+test/**
+assets/**
+!assets/icon.png
+docs/**
+tsconfig.json
+.gitignore
+node_modules/**

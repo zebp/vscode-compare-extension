@@ -1,0 +1,49 @@
+{
+  "name": "compare-explore",
+  "displayName": "Compare & Explore",
+  "description": "Explore your real working tree with gutter annotations for everything added, modified or removed since a commit you pick.",
+  "version": "0.0.3",
+  "publisher": "zebulon",
+  "icon": "assets/icon.png",
+  "private": true,
+  "repository": { "type": "git", "url": "https://github.com/zebp/vscode-compare-extension.git" },
+  "license": "UNLICENSED",
+  "engines": { "vscode": "^1.90.0" },
+  "categories": ["SCM Providers"],
+  "main": "./out/extension.js",
+  "activationEvents": [],
+  "capabilities": {
+    "untrustedWorkspaces": { "supported": false, "description": "Runs git in the workspace." },
+    "virtualWorkspaces": false
+  },
+  "contributes": {
+    "commands": [
+      { "command": "compareExplore.start", "title": "Compare HEAD & Explore…", "icon": "$(git-compare)" },
+      { "command": "compareExplore.exit", "title": "Exit Compare & Explore", "icon": "$(close)", "enablement": "compareExplore.active" },
+      { "command": "compareExplore.openDiff", "title": "Open Side-by-Side Diff", "icon": "$(diff)" }
+    ],
+    "menus": {
+      "commandPalette": [
+        { "command": "compareExplore.openDiff", "when": "false" }
+      ],
+      "scm/title": [
+        { "command": "compareExplore.start", "group": "navigation@1", "when": "scmProvider == compareExplore" },
+        { "command": "compareExplore.exit", "group": "navigation@2", "when": "scmProvider == compareExplore" }
+      ],
+      "scm/resourceState/context": [
+        { "command": "compareExplore.openDiff", "group": "inline", "when": "scmProvider == compareExplore && scmResourceState != deleted" }
+      ]
+    }
+  },
+  "scripts": {
+    "build": "tsc -p .",
+    "test": "tsc -p . && node --test test/*.test.js",
+    "package": "tsc -p . && vsce package --skip-license"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "1.90.0",
+    "@vscode/vsce": "^3.0.0",
+    "typescript": "^5.5.0"
+  }
+}
